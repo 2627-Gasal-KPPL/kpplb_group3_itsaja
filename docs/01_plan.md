@@ -1,10 +1,7 @@
 # Project Plan: itssaja
 
 ## Problem and Users
-Buying daily needs from a store requires customers to know which items
-are available and how much they cost, while store staff need an easy way
-to keep the item list up to date. itssaja is a simple terminal shopping
-app, for resolving ITS student daily problem.
+Buying daily needs from a store requires customers to know which items are available and how much they cost, while store staff need an easy way to keep the item list up to date. itssaja is a simple terminal shopping app, for resolving ITS student daily problem.
 
 | User | Description |
 |-------|--------------------------------------------------|
@@ -14,18 +11,16 @@ app, for resolving ITS student daily problem.
 ## Scope
 | Role | Features |
 |-------|------------------------------------------------|
-| All | Log in |
-| User | Sign up, view items, buy item |
-| Admin | View items, add item, delete item |
+| All | Log in, view items |
+| User | Sign up, buy item |
+| Admin | Add item, delete item |
 
 - Only users can sign up. There is no admin sign up.
-- The admin account is a superadmin account, created automatically
-  when the app is first deployed.
+- The admin account is a superadmin account, created automatically when the app is first deployed.
+- All features except sign up require the user to be logged in.
 
 ## SDLC Method
-Waterfall. The features are small and clear from the start, and each
-step (requirements, use case, design, code, test) can be finished once
-before the next one starts.
+Waterfall. The features are small and clear from the start, and each step (requirements, use case, design, code, test) can be finished once before the next one starts.
 
 ## Members and Tasks
 | Member | Tasks |

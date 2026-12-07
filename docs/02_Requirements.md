@@ -22,7 +22,7 @@
 | R16 | System | Accounts and items are saved to a file and loaded again when the app starts. |
 
 ## Assumptions
-- Price is a whole number in rupiah (no decimals).
+- Price is a whole number in rupiah (no decimals or dot to separate).
 - Stock is a whole number. An item with stock 0 stays in the list and cannot be bought.
 - Buying is done one item at a time. A user can buy again to buy more items.
 - Passwords are stored as plain text in this version.

@@ -6,6 +6,7 @@ This document describes the use cases of **itssaja**, a terminal-based shopping 
 
 ## 2. Use Case Diagram
 
+<img width="585" height="343" alt="image" src="https://github.com/user-attachments/assets/9e70cba0-2967-46dd-ab08-8834162e3b11" />
 
 ## 3. Actors
 

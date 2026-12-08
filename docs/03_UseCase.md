@@ -8,6 +8,7 @@ This document describes the use cases of **itssaja**, a terminal-based shopping 
 
 <img width="585" height="343" alt="image" src="https://github.com/user-attachments/assets/9e70cba0-2967-46dd-ab08-8834162e3b11" />
 
+https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 ## 3. Actors
 
 | Actor | Description |

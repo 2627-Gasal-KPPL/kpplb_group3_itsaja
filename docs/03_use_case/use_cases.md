@@ -53,6 +53,10 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 - **A2 – Empty username:** At step 3, if the input is empty, the system displays "Username cannot be empty" and returns to step 2.
 - **A3 – Empty password:** At step 5, if the input is empty, the system displays "Password cannot be empty" and returns to step 4.
 
+**Exceptions**
+
+- **E1 – Already logged in:** At step 1, if the user is already logged in, the system displays "You are already logged in". The use case does not continue.
+
 ### UC2: Log In
 
 - **Actors:** User, Admin
@@ -73,6 +77,10 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 - **A1 – Invalid credentials:** At step 4, if the username or password does not match, the system displays "Invalid username or password" and returns to step 2.
 - **A2 – Empty input:** At step 3, if a field is empty, the system displays "Username cannot be empty" or "Password cannot be empty" and returns to step 2.
 
+**Exceptions**
+
+- **E1 – Already logged in:** At step 1, if the user is already logged in, the system displays "You are already logged in". The use case does not continue.
+
 ### UC3: View Items
 
 - **Actors:** User, Admin
@@ -87,19 +95,18 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 
 **Alternative flows**
 
-- **A1 – No items:** At step 2, if the store has no items, the system displays "No items available."
+- **A1 – No items:** At step 2, if the store has no items, the system displays "No items available"
 
 **Exceptions**
 
-- **E1 – Not logged in:** If the user is not logged in, the system displays "Please log in first." The use case does not continue.
+- **E1 – Not logged in:** If the user is not logged in, the system displays "Please log in first" The use case does not continue.
 
 ### UC4: Buy Item
 
 - **Actor:** User
-- **Related requirements:** R8, R9, R10, R14, R15
-- **Precondition:** The user is logged in with the role User. The item list is not empty.
+- **Related requirements:** R8, R9, R10, R13, R14, R15
+- **Precondition:** The user is logged in with the role User.
 - **Postcondition:** The item's stock is reduced by the purchased quantity. A purchase summary is displayed.
-- **Includes:** UC2 Log In is required before this use case can run.
 
 **Main flow**
 
@@ -110,26 +117,28 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 5. The user enters the quantity.
 6. The system checks that the quantity does not exceed the available stock.
 7. The system reduces the stock by the quantity.
-8. The system displays "Bought <quantity> x <name>. Total: <price x quantity>."
+8. The system displays "Bought <quantity> x <name>. Total: <price x quantity>"
 
 **Alternative flows**
 
-- **A1 – Insufficient stock:** At step 6, if the quantity is greater than the stock, the system displays "Not enough stock" and the stock remains unchanged. The use case ends.
+- **A1 – Insufficient stock:** At step 6, if the quantity is greater than the stock (this includes an item with stock 0), the system displays "Not enough stock" and the stock remains unchanged. The use case ends.
+- **A2 – No items:** After step 1, if the store has no items, the system displays "No items available". The use case ends.
 
 **Exceptions**
 
 - **E1 – Item not found:** At step 3, if no item has that number, the system displays "Item not found" and returns to step 2.
 - **E2 – Invalid item number:** At step 3, if the input is not a number, the system displays "Please enter a number" and returns to step 2.
 - **E3 – Invalid quantity:** At step 5, if the input is not a number or is less than 1, the system displays "Please enter a valid quantity" and returns to step 4.
-- **E4 – Admin attempts to buy:** If the user has the role Admin, the system displays "Only users can buy items." The use case does not continue.
+- **E4 – Admin attempts to buy:** At step 1, if the account has the role Admin, the system displays "Only users can buy items". The use case does not continue.
+- **E5 – Not logged in:** At step 1, if nobody is logged in, the system displays "Please log in first". The use case does not continue.
+
 
 ### UC5: Add Item
 
 - **Actor:** Admin
-- **Related requirements:** R11, R14, R15
+- **Related requirements:** R11, R13, R14, R15
 - **Precondition:** The admin is logged in.
 - **Postcondition:** A new item is saved to the data file and appears in the item list.
-- **Includes:** UC2 Log In is required before this use case can run.
 
 **Main flow**
 
@@ -140,35 +149,37 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 5. The admin enters the price.
 6. The system asks for the stock.
 7. The admin enters the stock.
-8. The system saves the item and displays "Item <name> added."
+8. The system saves the item and displays "Item <name> added"
 
 **Exceptions**
 
 - **E1 – Empty name:** At step 3, if the input is empty, the system displays "Name cannot be empty" and returns to step 2.
 - **E2 – Invalid price:** At step 5, if the input is not a number or is less than 0, the system displays "Please enter a valid price" and returns to step 4.
 - **E3 – Invalid stock:** At step 7, if the input is not a number or is less than 0, the system displays "Please enter a valid stock" and returns to step 6.
-- **E4 – User attempts to add:** If the user has the role User, the system displays "Only admin can add items." The use case does not continue.
+- **E4 – User attempts to add:** At step 1, if the account has the role User, the system displays "Only admin can add items". The use case does not continue.
+- **E5 – Not logged in:** At step 1, if nobody is logged in, the system displays "Please log in first". The use case does not continue.
 
 ### UC6: Delete Item
 
 - **Actor:** Admin
-- **Related requirements:** R12, R14, R15
-- **Precondition:** The admin is logged in. The item list is not empty.
+- **Related requirements:** R12, R13, R14, R15
+- **Precondition:** The admin is logged in.
 - **Postcondition:** The selected item is removed from the item list and the data file.
-- **Includes:** UC2 Log In is required before this use case can run.
 
 **Main flow**
 
-1. The admin types `delete <number>`.
-2. The system finds the item with that number.
-3. The system removes the item from the list.
-4. The system displays "Item <name> deleted."
+1. The admin types `delete`.
+2. The system asks for the item number.
+3. The admin enters the item number.
+4. The system removes the item from the list.
+5. The system displays "Item <name> deleted"
 
 **Exceptions**
 
-- **E1 – Item not found:** At step 2, if no item has that number, the system displays "Item not found." The use case ends.
-- **E2 – Invalid item number:** At step 2, if the number is not a valid number, the system displays "Please enter a number." The use case ends.
-- **E3 – User attempts to delete:** If the user has the role User, the system displays "Only admin can delete items." The use case does not continue.
+- **E1 – Item not found:** At step 3, if no item has that number, the system displays "Item not found" and returns to step 2.
+- **E2 – Invalid item number:** At step 3, if the input is not a number, the system displays "Please enter a number" and returns to step 2.
+- **E3 – User attempts to delete:** At step 1, if the account has the role User, the system displays "Only admin can delete items". The use case does not continue.
+- **E4 – Not logged in:** At step 1, if nobody is logged in, the system displays "Please log in first". The use case does not continue.
 
 ### UC7: Exit
 

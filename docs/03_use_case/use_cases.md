@@ -21,7 +21,7 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 | ID | Use Case | Actor | Requirements |
 |-----|---------------|-------------|--------------|
 | UC1 | Sign Up | User | R1, R2 |
-| UC2 | Log In | User, Admin | R4, R5 |
+| UC2 | Log In | User, Admin | R3, R4, R5 |
 | UC3 | View Items | User, Admin | R7, R13 |
 | UC4 | Buy Item | User | R8, R9, R10, R14, R15 |
 | UC5 | Add Item | Admin | R11, R14, R15 |
@@ -56,8 +56,8 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 ### UC2: Log In
 
 - **Actors:** User, Admin
-- **Related requirements:** R4, R5
-- **Precondition:** The application is running. The user is not logged in.
+- **Related requirements:** R3, R4, R5
+- **Precondition:** The system created superadmin account on the first run. The application is running. The user is not logged in.
 - **Postcondition:** The user is logged in and the menu for their role is displayed.
 
 **Main flow**

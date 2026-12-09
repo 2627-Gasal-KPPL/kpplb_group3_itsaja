@@ -25,8 +25,8 @@ Waterfall. The features are small and clear from the start, and each step (requi
 ## Members and Tasks
 | Member | Tasks |
 |-------------|-----------------------------------------|
-| Yudith | Requirements, testing, code |
-| Dafa | Use case, design, code |
+| Yudith | Design, testing, code |
+| Dafa | Requirements, use case, code |
 
 Both members write code and review or adding on each other's documents.
 

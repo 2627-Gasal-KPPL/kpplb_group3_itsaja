@@ -2,11 +2,11 @@
 
 ## 1. Overview
 
-This document describes the use cases of **itssaja**, a terminal-based shopping application for ITS students. The application has two actors: the **User** (customer) and the **Admin** (store manager). Each use case is traceable to the requirements listed in `02_Requirements.md`.
+This document describes the use cases of **itssaja**, a terminal-based shopping application for ITS students. The application has two actors: the **User** (customer) and the **Admin** (store manager). Each use case is traceable to the requirements listed in `02_requirements.md`.
 
 ## 2. Use Case Diagram
 
-<img width="585" height="343" alt="image" src="https://github.com/user-attachments/assets/9e70cba0-2967-46dd-ab08-8834162e3b11" />
+![use_case](use_case_diagram.png)
 
 https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 ## 3. Actors
@@ -173,6 +173,10 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 3. The admin enters the item number.
 4. The system removes the item from the list.
 5. The system displays "Item <name> deleted"
+
+**Alternative flows**
+
+- **A1 – No items:** After step 1, if the store has no items, the system displays "No items available". The use case ends.
 
 **Exceptions**
 

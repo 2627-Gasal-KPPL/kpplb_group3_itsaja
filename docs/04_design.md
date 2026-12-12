@@ -17,16 +17,16 @@ case-sensitive and extra spaces are ignored.
 | `list` | User, Admin | Show all items | `list` | UC3 | R7 |
 | `buy` | User | Buy an item (asks item number, quantity) | `buy` | UC4 | R8-R10 |
 | `add` | Admin | Add an item (asks name, price, stock) | `add` | UC5 | R11 |
-| `delete` | Admin | Delete an item by its number | `delete 2` | UC6 | R12 |
+| `delete` | Admin | Delete an item (asks item name number) | `delete` | UC6 | R12 |
 | `exit` | All | Save and close the app | `exit` | UC7 | R6, R16 |
 
 ### Access rules
 | Situation | Message | Req |
 |-------------------------------------------|----------------------------------|---------|
 | Guest uses `list`, `buy`, `add`, `delete` | `Please log in first` | R13 |
-| User uses `add` | `Only admin can add items.` | R14 |
-| User uses `delete` | `Only admin can delete items.` | R14 |
-| Admin uses `buy` | `Only users can buy items.` | R14 |
+| User uses `add` | `Only admin can add items` | R14 |
+| User uses `delete` | `Only admin can delete items` | R14 |
+| Admin uses `buy` | `Only users can buy items` | R14 |
 | Logged-in person uses `signup` or `login` | `You are already logged in` | - |
 | Unknown or empty command | `Unknown command` | R15 |
 
@@ -36,15 +36,15 @@ case-sensitive and extra spaces are ignored.
 Username: admin
 Password: admin123
 Welcome, admin
-Commands: list, add, delete <number>, exit
+Commands: list, add, delete, exit
 > add
 Item name: Indomie Goreng
 Price: 3500
 Stock: 40
-Item Indomie Goreng added.
+Item Indomie Goreng added
 > list
-No  Name             Price  Stock
-1   Indomie Goreng   3500   40
+No  Name            Price  Stock
+1   Indomie Goreng   3500     40
 > exit
 Bye!
 ```
@@ -102,9 +102,11 @@ Run with `python src/main.py`.
 | storage.py | `save_data(data)` | Write `data.json` | UC7 | R16 |
 | auth.py | `sign_up(data)` | Create a new user account | UC1 | R1, R2 |
 | auth.py | `log_in(data)` | Check credentials, return the account | UC2 | R4, R5 |
+| auth.py | `find_user(data, username)` | Find an account by username | UC1, UC2 | R1, R2, R3, R4, R5 |
 | items.py | `show_items(data)` | Print the item table | UC3 | R7 |
 | items.py | `buy_item(data)` | Ask item and quantity, reduce stock | UC4 | R8, R9, R10 |
 | items.py | `add_item(data)` | Ask name, price, stock, save item | UC5 | R11 |
-| items.py | `delete_item(data, number_text)` | Remove an item by its number | UC6 | R12 |
+| items.py | `delete_item(data)` | Remove an item by its number | UC6 | R12 |
 | utils.py | `read_text(prompt, error)` | Ask until the input is not empty | - | R15 |
+| utils.py | `parse_int(text)` | Turn text into a whole number, or None | - | R15 |
 | utils.py | `read_int(prompt, error, minimum)` | Ask until the input is a valid number | - | R15 |

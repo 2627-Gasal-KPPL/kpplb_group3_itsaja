@@ -8,7 +8,7 @@ This document describes the use cases of **itssaja**, a terminal-based shopping 
 
 ![use_case](use_case_diagram.png)
 
-https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
+[Miro Board](https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867)
 ## 3. Actors
 
 | Actor | Description |
@@ -23,9 +23,9 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 | UC1 | Sign Up | User | R1, R2 |
 | UC2 | Log In | User, Admin | R3, R4, R5 |
 | UC3 | View Items | User, Admin | R7, R13 |
-| UC4 | Buy Item | User | R8, R9, R10, R14, R15 |
-| UC5 | Add Item | Admin | R11, R14, R15 |
-| UC6 | Delete Item | Admin | R12, R14, R15 |
+| UC4 | Buy Item | User | R8, R9, R10, R13, R14, R15 |
+| UC5 | Add Item | Admin | R11, R13, R14, R15 |
+| UC6 | Delete Item | Admin | R12, R13, R14, R15 |
 | UC7 | Exit | User, Admin | R6, R16 |
 
 ## 5. Use Case Details
@@ -61,7 +61,7 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 
 - **Actors:** User, Admin
 - **Related requirements:** R3, R4, R5
-- **Precondition:** The system created superadmin account on the first run. The application is running. The user is not logged in.
+- **Precondition:** The admin account exists. The application is running. The user is not logged in.
 - **Postcondition:** The user is logged in and the menu for their role is displayed.
 
 **Main flow**
@@ -95,11 +95,11 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 
 **Alternative flows**
 
-- **A1 – No items:** At step 2, if the store has no items, the system displays "No items available"
+- **A1 – No items:** At step 2, if the store has no items, the system displays "No items available".
 
 **Exceptions**
 
-- **E1 – Not logged in:** If the user is not logged in, the system displays "Please log in first" The use case does not continue.
+- **E1 – Not logged in:** If the user is not logged in, the system displays "Please log in first". The use case does not continue.
 
 ### UC4: Buy Item
 
@@ -203,3 +203,6 @@ https://miro.com/app/board/uXjVEFutCQE=/?share_link_id=951398009867
 - Any input that is not a recognized command displays "Unknown command" and the application continues running.
 - The application must not crash because of invalid input. Every error must display a message and allow the user to continue.
 - Features other than Sign Up and Log In require the user to be logged in.
+- Any input that is not a recognized command, including an empty line, displays "Unknown command" and the application continues running.
+- Commands are not case-sensitive and extra spaces are ignored. A command with extra words, such as `delete 2`, is not recognized.
+- When an answer to a question is invalid, the system shows the message and asks again. When the whole action cannot be done (not logged in, wrong role, no items, not enough stock), the system shows the message and returns to the command prompt.
